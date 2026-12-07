@@ -8,6 +8,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.6.3] - 2026-12-07
+
 ### Fixed
 
 - 📌(ap) pin djangocms-video version
