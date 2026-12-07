@@ -8,6 +8,11 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- 🐛(nau) anchor the Open edX course key redirect pattern
+  Related to: fccn/nau-technical#1178
+
 ## [2.3.1] - 2026-10-20
 
 ### Fixed
