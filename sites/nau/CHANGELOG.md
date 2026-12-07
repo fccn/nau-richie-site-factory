@@ -8,6 +8,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.3.2] - 2026-12-07
+
 ### Fixed
 
 - 🐛(nau) anchor the Open edX course key redirect pattern
