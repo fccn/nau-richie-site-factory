@@ -8,6 +8,15 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- 📌(nau) pin djangocms-video version
+  richie leaves djangocms-video as an unpinned transitive dependency, so a
+  fresh image build resolved 3.2.0, which adds database migrations
+  0012-0014 (`autoplay` and `show_controls` columns, `HlsStreamSource`
+  table), instead of 3.1.0. Pin it to 3.1.0 to prevent drift on rebuild.
+  Related to: fccn/nau-technical#1178
+
 ## [2.3.2] - 2026-12-07
 
 ### Fixed

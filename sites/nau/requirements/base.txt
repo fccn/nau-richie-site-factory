@@ -9,6 +9,9 @@ richie==3.5.1
 # upgraded, rather than assuming they can stay untouched forever.
 Django==4.2.30
 djangocms-link==5.1.1
+# djangocms-video 3.2.0 adds DB migrations 0012-0014 (autoplay and
+# show_controls columns, HlsStreamSource table)
+djangocms-video==3.1.0
 unidecode==1.3.6 # required by django-check-seo
 django-configurations==2.5.1
 # django-formtools 2.6.1 introduced a caching regression in
