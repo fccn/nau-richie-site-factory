@@ -2,6 +2,8 @@
 End-to-end tests for the course detail view
 """
 
+import time
+
 from django.test import override_settings
 from django.utils.translation import gettext_lazy as _
 
@@ -55,6 +57,21 @@ class RedirectsCMSTestCase(CMSTestCase):
         page.publish("en")
 
         response = self.client.get("/courses/course-v1:acme+DemoX+session01/about")
+
+        url = course.extended_object.get_absolute_url(language="en")
+        self.assertRedirects(response, url, status_code=301)
+
+    def test_redirects_openedx_lms_course_page_extra_key_part(self):
+        """
+        Test that an extra "+" part in the course key doesn't change the course code.
+        """
+        course = CourseFactory(code="DemoX")
+        page = course.extended_object
+        page.publish("en")
+
+        response = self.client.get(
+            "/courses/course-v1:acme+DemoX+session01+extra/about"
+        )
 
         url = course.extended_object.get_absolute_url(language="en")
         self.assertRedirects(response, url, status_code=301)
@@ -125,3 +142,15 @@ class RedirectsCMSTestCase(CMSTestCase):
 
         url = organization.extended_object.get_absolute_url(language="en")
         self.assertRedirects(response, url, status_code=301)
+
+    def test_redirects_long_url_is_answered_quickly(self):
+        """
+        A long URL repeating the course key prefix is answered quickly.
+        """
+        url = "/course-v1:" * 150 + "+" + "x" * 2400
+
+        start = time.monotonic()
+        response = self.client.get(url)
+
+        self.assertLess(time.monotonic() - start, 1)
+        self.assertEqual(response.status_code, 404)
