@@ -8,6 +8,11 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- 🐛(ap) accept an empty session in the Open edX course key redirect
+  Related to: fccn/nau-technical#1203
+
 ## [1.6.3] - 2026-12-07
 
 ### Fixed

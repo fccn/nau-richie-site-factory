@@ -42,6 +42,25 @@ class RedirectsCMSTestCase(CMSTestCase):
         url = course.extended_object.get_absolute_url(language="en")
         self.assertRedirects(response, url, status_code=301)
 
+    def test_redirects_course_key_without_session(self):
+        """
+        Test redirect to course page from a course key with an empty session,
+        the form used by the GEADAP links, which also end in " target=".
+        """
+        course = CourseFactory(code="DemoX")
+        page = course.extended_object
+        page.publish("en")
+
+        url = course.extended_object.get_absolute_url(language="en")
+        for path in (
+            "/redirect/course-v1:acme+DemoX+/",
+            "/redirect/course-v1:acme+DemoX+",
+            "/redirect/course-v1:acme+DemoX+/%20target=",
+        ):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertRedirects(response, url, status_code=301)
+
     def test_redirects_openedx_lms_course_page_course(self):
         """
         Test redirect to course page from a path of Open edX LMS course page.
