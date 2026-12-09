@@ -8,6 +8,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.3.4] - 2026-12-09
+
 ### Fixed
 
 - 🐛(nau) accept an empty session in the Open edX course key redirect
