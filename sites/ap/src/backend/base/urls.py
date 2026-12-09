@@ -12,10 +12,12 @@ from .views import redirect_edx_resources
 # https://www.ap.nau.edu.pt/course_modes/choose/course-v1:acme+00001+session01
 # https://www.ap.nau.edu.pt/settings/details/course-v1:acme+00001+session01
 # Each key part can't span "/" or "+", so matching can't backtrack across them.
+# The session can be empty: GEADAP links to "/redirect/course-v1:ORG+CODE+/" so
+# that the link keeps working for every new course run.
 COURSE_KEY_PATTERN = (
     r"(course-v1:)(?P<organization>[^/+]+)"
     r"(\+)(?P<course>[^/+]+)"
-    r"(\+)(?P<session>[^/+]+)"
+    r"(\+)(?P<session>[^/+]*)"
 )
 
 # http://open-fun.fr/universities/acme/
