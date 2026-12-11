@@ -1,3 +1,5 @@
 {
-  "overrides": {}
+  "overrides": {
+    "js/api/authentication.ts" : "../../../../js/api/custom-authentication.ts"
+  }
 }
