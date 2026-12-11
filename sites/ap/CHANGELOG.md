@@ -8,6 +8,11 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- 🐛(ap) return to the AP site after login and register from the user menu
+  Related to: fccn/nau-technical#1209
+
 ## [1.6.4] - 2026-12-09
 
 ### Fixed
