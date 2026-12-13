@@ -8,6 +8,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.6.5] - 2026-12-13
+
 ### Fixed
 
 - 🐛(ap) return to the AP site after login and register from the user menu
