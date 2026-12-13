@@ -158,6 +158,13 @@ To upgrade all the sites handled in the site factory:
 bin/upgrade 2.9.0 --build --commit
 ```
 
+A site can replace Richie frontend files with its own through the `overrides` of
+`sites/<site>/src/frontend/overrides.json`. An override replaces the whole file, so it hides
+any change the new Richie version makes to it. When upgrading, check the overrides of each
+site: remove the ones the new version makes unnecessary, and compare the others with the new
+upstream file. Start each override with a comment that says why it exists and when it can be
+removed.
+
 ### Making a release
 
 Making a release is automated. The choice between a minor or a revision type of release is
