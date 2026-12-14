@@ -668,6 +668,20 @@ class Base(StyleguideMixin, DRFMixin, RichieCoursesConfigurationMixin, Configura
                     environ_prefix=None,
                 ),
             },
+            # Richie clears this cache when synchronizing a course run
+            "search": {
+                "BACKEND": values.Value(
+                    "django.core.cache.backends.locmem.LocMemCache",
+                    environ_name="SEARCH_CACHE_BACKEND",
+                    environ_prefix=None,
+                ),
+                "LOCATION": values.Value(
+                    "search_cache",
+                    environ_name="SEARCH_CACHE_NAME",
+                    environ_prefix=None,
+                ),
+                "TIMEOUT": 60,
+            },
         }
     )
 
@@ -829,7 +843,14 @@ class Development(Base):
     DEBUG = True
     ALLOWED_HOSTS = ["*"]
 
-    CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+    CACHES = {
+        "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"},
+        "search": {
+            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+            "LOCATION": "search_cache",
+            "TIMEOUT": 60,
+        },
+    }
 
     # Django CMS has cache active by default.
     # On development mode we disable the cache
