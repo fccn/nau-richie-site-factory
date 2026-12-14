@@ -3,6 +3,7 @@
 from unittest import mock
 
 from django.conf import settings
+from django.core.cache import caches
 from django.test import TestCase, override_settings
 
 from rest_framework.response import Response
@@ -49,3 +50,7 @@ class ConfigurationTestCase(TestCase):
             "/api/v1.0/courses/", HTTP_AUTHORIZATION="Basic dXNlcm5hbWU6cGFzc3dvcmQ="
         )
         self.assertEqual(response.status_code, 200)
+
+    def test_configuration_search_cache(self):
+        """Richie clears the "search" cache when synchronizing a course run."""
+        caches["search"].clear()

@@ -8,6 +8,17 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- 🐛(ap) define the search cache
+  Richie 3.2 clears the `search` cache when a course run is synchronized.
+  Without it, `POST /api/v1.0/course-runs-sync/` failed with
+  `InvalidCacheBackendError: The connection 'search' doesn't exist.`
+  (HTTP 500, logged after an internal `KeyError: 'search'`) after the CMS
+  page cache was already invalidated, and the remaining course runs of the
+  request were not synchronized.
+  Related to: fccn/nau-technical#1221
+
 ## [1.6.5] - 2026-12-13
 
 ### Fixed
