@@ -8,6 +8,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.3.5] - 2026-12-15
+
 ### Fixed
 
 - 🐛(nau) define the search cache
