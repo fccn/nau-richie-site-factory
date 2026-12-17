@@ -54,3 +54,20 @@ class ConfigurationTestCase(TestCase):
     def test_configuration_search_cache(self):
         """Richie clears the "search" cache when synchronizing a course run."""
         caches["search"].clear()
+
+    def test_configuration_production_caches_templates(self):
+        """Production must wrap the template loaders in the cached loader."""
+        from nau.settings import (  # pylint: disable=import-outside-toplevel
+            Base,
+            Production,
+        )
+
+        self.assertEqual(
+            Production.TEMPLATES[0]["OPTIONS"]["loaders"],
+            [
+                (
+                    "django.template.loaders.cached.Loader",
+                    Base.TEMPLATES[0]["OPTIONS"]["loaders"],
+                )
+            ],
+        )
