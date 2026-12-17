@@ -3,6 +3,7 @@ Django settings for the richie NAU project.
 """
 
 # pylint: disable=too-many-lines
+import copy
 import json
 import os
 
@@ -990,6 +991,14 @@ class Production(Base):
 
     # Add this so it is possible to debug other environments
     DEBUG = values.Value(False)
+
+    # Django only caches the compiled templates by default when "loaders" is not
+    # set, which is not the case in Base: without this every render reads and
+    # compiles every template again.
+    TEMPLATES = copy.deepcopy(Base.TEMPLATES)
+    TEMPLATES[0]["OPTIONS"]["loaders"] = [
+        ("django.template.loaders.cached.Loader", TEMPLATES[0]["OPTIONS"]["loaders"])
+    ]
 
     # Security
     SECRET_KEY = values.SecretValue()

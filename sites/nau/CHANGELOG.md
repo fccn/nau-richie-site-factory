@@ -8,6 +8,15 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- ⚡️(nau) cache the compiled templates in production
+  The `loaders` option set in the base settings disables Django's default
+  cached template loader, so every render read and compiled the templates
+  again. A page that is not in the CMS page cache (a programme page with
+  24 course glimpses takes 3 to 8 s) now spends less time rendering.
+  Related to: fccn/nau-technical#1221
+
 ## [2.3.5] - 2026-12-15
 
 ### Fixed
