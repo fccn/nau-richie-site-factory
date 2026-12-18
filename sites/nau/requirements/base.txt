@@ -7,6 +7,8 @@ richie==3.5.1
 # caused a dev outage when nau:2.2.1/ap:1.5.1 were rebuilt). These pins
 # are tied to richie==3.5.1 above: revisit them whenever richie is
 # upgraded, rather than assuming they can stay untouched forever.
+# base/richie_patches is also tied to richie==3.5.1: review it when upgrading
+# (see SUPPORTED_RICHIE_VERSION and the Raincoat markers).
 Django==4.2.30
 djangocms-link==5.1.1
 # djangocms-video 3.2.0 adds DB migrations 0012-0014 (autoplay and
