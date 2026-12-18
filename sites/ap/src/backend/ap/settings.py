@@ -347,6 +347,11 @@ class Base(StyleguideMixin, DRFMixin, RichieCoursesConfigurationMixin, Configura
         }
     ]
     RICHIE_COURSE_RUN_SYNC_SECRETS = values.ListValue([])
+    # Whether a synchronization that only changes the enrollment count invalidates the
+    # cache of every CMS page (see base.richie_patches.course_run_sync)
+    RICHIE_COURSE_RUN_SYNC_CLEAR_PAGE_CACHE_ON_ENROLLMENT_COUNT_CHANGE = (
+        values.BooleanValue(True)
+    )
 
     # Internationalization
     TIME_ZONE = values.Value(
