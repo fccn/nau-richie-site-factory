@@ -8,6 +8,30 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- ⚡️(nau) skip needless cache clears on course run sync
+  Richie 3.5.1 reindexes the course, invalidates the cache of every CMS page
+  and clears the search cache on every course run synchronization, even when
+  the data is the stored one or only the enrollment count changed (the LMS
+  synchronizes on every enrollment). A backport of openfun/richie#2883 now
+  skips all of it when nothing changed, and the reindex and the search cache
+  clear when only `enrollment_count` changed.
+  The new setting
+  `RICHIE_COURSE_RUN_SYNC_CLEAR_PAGE_CACHE_ON_ENROLLMENT_COUNT_CHANGE`
+  (environment variable prefixed with `DJANGO_`, default `true`: the page
+  cache is still invalidated) keeps the page cache in that case; the
+  enrollment count shown on the course page then lags up to the page cache
+  duration.
+  Related to: fccn/nau-technical#1221
+- ⚡️(nau) compute the best course run once per course instance
+  `Course.best_course_run` ran a query on every access, and the course glimpse
+  evaluated it about 20 times per course. Rendering a programme page with 24
+  courses ran 2,168 queries, 696 of them on the course run table; now 1,424
+  and 96. The result is kept on the course instance (one request), with a patch
+  applied only on the Richie version it was written for (3.5.1).
+  Related to: fccn/nau-technical#1221
+
 ## [2.3.6] - 2026-12-18
 
 ### Changed
