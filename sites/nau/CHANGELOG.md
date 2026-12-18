@@ -8,6 +8,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.3.6] - 2026-12-18
+
 ### Changed
 
 - ⚡️(nau) cache the compiled templates in production
