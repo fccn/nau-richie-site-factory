@@ -8,6 +8,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.3.7] - 2026-12-28
+
 ### Changed
 
 - ⚡️(nau) skip needless cache clears on course run sync
